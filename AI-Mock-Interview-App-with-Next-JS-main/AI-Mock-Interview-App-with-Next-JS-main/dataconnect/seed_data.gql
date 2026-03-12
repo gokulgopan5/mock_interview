@@ -1,0 +1,94 @@
+mutation CreateSeedData @transaction @auth(level: PUBLIC, insecureReason: "This operation is for seeding data and is safe to expose to the public.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      createdAt: "2024-03-15T12:00:00Z",
+      displayName: "Demo User 1",
+      email: "demo1@example.com",
+      password: "password1",
+      photoUrl: "https://example.com/photo1.jpg",
+      resumeUrl: "https://example.com/resume1.pdf"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      createdAt: "2024-03-16T14:30:00Z",
+      displayName: "Demo User 2",
+      email: "demo2@example.com",
+      password: "password2",
+      photoUrl: "https://example.com/photo2.jpg",
+      resumeUrl: "https://example.com/resume2.pdf"
+    }
+  ])
+  interviewScenario_insertMany(data: [
+    {
+      id: "650e8400-e29b-41d4-a716-446655440002",
+      category: "Behavioral",
+      description: "Tell me about a time you failed.",
+      estimatedDuration: 30,
+      name: "Failure Story"
+    },
+    {
+      id: "650e8400-e29b-41d4-a716-446655440003",
+      category: "Technical",
+      description: "Explain the concept of recursion.",
+      estimatedDuration: 45,
+      name: "Recursion Explanation"
+    }
+  ])
+  jobPosting_insertMany(data: [
+    {
+      id: "750e8400-e29b-41d4-a716-446655440004",
+      applicationLink: "https://example.com/apply1",
+      company: "Acme Corp",
+      location: "New York",
+      postedDate: "2024-03-10T09:00:00Z",
+      title: "Software Engineer"
+    },
+    {
+      id: "750e8400-e29b-41d4-a716-446655440005",
+      applicationLink: "https://example.com/apply2",
+      company: "Beta Inc",
+      location: "San Francisco",
+      postedDate: "2024-03-12T11:00:00Z",
+      title: "Data Scientist"
+    }
+  ])
+  mockInterview_insertMany(data: [
+    {
+      id: "850e8400-e29b-41d4-a716-446655440006",
+      interviewScenarioId: "650e8400-e29b-41d4-a716-446655440002",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      conductedAt: "2024-03-17T10:00:00Z",
+      feedbackSummary: "Good communication skills.",
+      overallRating: 4
+    },
+    {
+      id: "850e8400-e29b-41d4-a716-446655440007",
+      interviewScenarioId: "650e8400-e29b-41d4-a716-446655440003",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      conductedAt: "2024-03-18T13:00:00Z",
+      feedbackSummary: "Needs more technical depth.",
+      overallRating: 3
+    }
+  ])
+  feedbackItem_insertMany(data: [
+    {
+      id: "950e8400-e29b-41d4-a716-446655440008",
+      mockInterviewId: "850e8400-e29b-41d4-a716-446655440006",
+      metric: "Communication",
+      recommendation: "Speak more clearly.",
+      timestamp: "2024-03-17T10:15:00Z",
+      type: "Positive",
+      value: "Excellent"
+    },
+    {
+      id: "950e8400-e29b-41d4-a716-446655440009",
+      mockInterviewId: "850e8400-e29b-41d4-a716-446655440007",
+      metric: "Technical Knowledge",
+      recommendation: "Study data structures.",
+      timestamp: "2024-03-18T13:30:00Z",
+      type: "Negative",
+      value: "Poor"
+    }
+  ])
+}

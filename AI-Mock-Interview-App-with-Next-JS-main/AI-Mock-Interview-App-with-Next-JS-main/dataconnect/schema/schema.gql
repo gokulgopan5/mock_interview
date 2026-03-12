@@ -1,0 +1,47 @@
+type User @table {
+  email: String!
+  password: String!
+  displayName: String!
+  createdAt: Timestamp!
+  photoUrl: String
+  resumeUrl: String
+}
+
+type InterviewScenario @table {
+  name: String!
+  description: String!
+  category: String!
+  estimatedDuration: Int
+}
+
+type MockInterview @table {
+  user: User!
+  interviewScenario: InterviewScenario!
+  conductedAt: Timestamp!
+  feedbackSummary: String!
+  overallRating: Int!
+  videoRecordingUrl: String
+  audioRecordingUrl: String
+  transcript: String
+}
+
+type FeedbackItem @table {
+  mockInterview: MockInterview!
+  type: String!
+  metric: String!
+  value: String!
+  recommendation: String!
+  timestamp: Timestamp
+}
+
+type JobPosting @table {
+  title: String!
+  company: String!
+  location: String!
+  postedDate: Timestamp!
+  applicationLink: String!
+  description: String
+  salaryRange: String
+  qualifications: String
+  jobType: String
+}

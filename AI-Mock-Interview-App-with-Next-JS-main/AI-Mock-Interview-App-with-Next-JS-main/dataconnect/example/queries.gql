@@ -1,0 +1,32 @@
+mutation CreateUser($displayName: String!, $email: String!, $password: String!) @auth(level: USER) {
+  user_insert(data: {displayName: $displayName, email: $email, password: $password, createdAt_expr: "request.time", id_expr: "uuidV4()"})
+}
+
+query GetInterviewScenarios @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  interviewScenarios {
+    id
+    name
+    description
+    category
+    estimatedDuration
+  }
+}
+
+mutation CreateMockInterview($interviewScenarioId: UUID!, $audioRecordingUrl: String, $videoRecordingUrl: String, $transcript: String, $feedbackSummary: String!, $overallRating: Int!) @auth(level: USER) {
+  mockInterview_insert(data: {interviewScenarioId: $interviewScenarioId, userId_expr: "auth.uid", audioRecordingUrl: $audioRecordingUrl, videoRecordingUrl: $videoRecordingUrl, transcript: $transcript, feedbackSummary: $feedbackSummary, overallRating: $overallRating, conductedAt_expr: "request.time", id_expr: "uuidV4()"})
+}
+
+query GetMockInterviewsForUser @auth(level: USER) {
+  mockInterviews(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    interviewScenario {
+      name
+      description
+      category
+      estimatedDuration
+    }
+    conductedAt
+    feedbackSummary
+    overallRating
+  }
+}
